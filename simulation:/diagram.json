@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "drv1", "top": -129.6, "left": 33.6, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 198.2,
+      "left": 297.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": -140.39,
+      "left": 307.63,
+      "attrs": { "size": "17" }
+    },
+    { "type": "wokwi-logic-analyzer", "id": "logic1", "top": 77.15, "left": 480, "attrs": {} }
+  ],
+  "connections": [
+    [ "drv1:STEP", "uno:3", "green", [ "h0" ] ],
+    [ "drv1:DIR", "uno:4", "green", [ "h0" ] ],
+    [ "drv1:ENABLE", "uno:5", "green", [ "h0" ] ],
+    [ "uno:5V", "drv1:VDD", "red", [ "v0" ] ],
+    [ "drv1:GND.1", "uno:GND.3", "black", [ "v0" ] ],
+    [ "uno:GND.3", "drv1:MS1", "black", [ "v-287.5", "h61" ] ],
+    [ "drv1:MS2", "uno:GND.3", "black", [ "h0" ] ],
+    [ "uno:GND.3", "drv1:MS3", "black", [ "v0" ] ],
+    [ "drv1:RESET", "uno:5V", "red", [ "h0" ] ],
+    [ "drv1:SLEEP", "uno:5V", "red", [ "h0" ] ],
+    [ "drv1:2A", "stepper1:A+", "green", [ "h0" ] ],
+    [ "drv1:2B", "stepper1:A-", "green", [ "h0" ] ],
+    [ "drv1:1A", "stepper1:B+", "green", [ "h0" ] ],
+    [ "drv1:1B", "stepper1:B-", "green", [ "h0" ] ],
+    [ "uno:2", "btn1:1.l", "green", [ "v0" ] ],
+    [ "btn1:2.r", "uno:GND.2", "green", [ "h0" ] ],
+    [ "logic1:D0", "uno:3", "green", [ "h0" ] ],
+    [ "logic1:D1", "uno:4", "green", [ "h0" ] ],
+    [ "logic1:D2", "uno:2", "green", [ "h0" ] ],
+    [ "logic1:D3", "uno:5", "green", [ "h0" ] ],
+    [ "logic1:GND", "uno:GND.1", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
